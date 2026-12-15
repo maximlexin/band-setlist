@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111315"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f4efe4"><meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Сет-лист">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg"><link rel="apple-touch-icon" href="./icon-192.png"><title>Сет-лист</title>
 <style>
@@ -71,8 +71,60 @@ details.memberProgress{padding:0 12px 0;margin-top:9px;border:1px solid var(--li
 body.guest .tabs{display:none}.guest .search{width:100%}.guest .guestText{color:var(--accent);font-weight:600}.guest .guestText small{font-weight:400;color:#d4dacf}.guest .duration{display:inline}.expand{width:30px;color:var(--dim)}.guest .track>.service{min-width:355px;justify-content:flex-end}.guest .hero{grid-template-columns:125px 1fr auto}.guest .hero .gauges{text-align:right}
 @media(max-width:980px){.guest .track>.service{display:none}.guest .hero{grid-template-columns:94px 1fr auto}}
 @media(max-width:690px){.guest .hero{grid-template-columns:1fr 84px;gap:12px}.guest .hero .gauges{text-align:left}.guestText br{display:none}.guestText small:before{content:' · '}.guestText{font-size:13px}.guestText small{text-transform:lowercase}.guest .track{gap:4px}.guest #songs{padding-bottom:32px}.guest .track>.service{display:none}.guest .expand{width:24px}}
+/* A rehearsal sheet: uncoated paper, black ink, one red proofing mark. */
+:root{color-scheme:light;--bg:#f4efe4;--card:#f9f5ec;--text:#25231f;--dim:#625b50;--line:#cfc4b2;--accent:#a33020;--ok:#28583f;--bad:#9d2b20;--part:#76501a;--ink:#25231f;--paper:#f4efe4;--proof:#eedbd0;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace}
+body{background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{width:min(1060px,calc(100% - 64px))}
+header{height:74px;border-top:4px solid var(--ink);border-bottom:1px solid var(--ink);margin-bottom:20px}
+.brand{font-family:Georgia,serif;font-size:23px;font-weight:700;letter-spacing:-.05em;white-space:nowrap}
+.brand img{width:26px;height:26px;filter:grayscale(1);border-radius:1px}
+nav button{font-weight:650;min-height:44px}
+nav button.active{color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
+.primary,.soft,.chip,.control,.identChoice,.search input,input,#groupLinkForm input,.service a,.service span{border-radius:2px}
+.primary{color:#fff8ee;background:var(--accent);border:1px solid var(--accent)}
+.soft,.chip,.control,.identChoice,input,#groupLinkForm input{background:transparent;border:1px solid var(--line)}
+.chip.active{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+.who,.avatar{font-weight:650}.avatar{border-radius:2px;background:var(--proof);color:var(--accent)}
+.hero,.guest .hero{border-radius:0;background:#eee6d6;border-block:1px solid var(--line);border-left:4px solid var(--accent);grid-template-columns:104px minmax(0,1fr) minmax(214px,30%);padding:24px;gap:26px}
+.hero h1,#login h1{font-family:Georgia,serif;font-size:clamp(38px,6.2vw,72px);line-height:.98;font-weight:700;letter-spacing:-.065em}
+.hero p{color:var(--dim);margin-top:11px}.hero .kicker,.kicker{font-family:var(--mono);letter-spacing:.14em;color:var(--accent)}
+.hero .vinyl,.sleeve .vinyl{border-radius:50%;box-shadow:none;background:none;border:1px solid var(--ink);position:relative;display:grid;place-items:center}
+.hero .vinyl::before,.sleeve .vinyl::before{content:"";position:absolute;inset:8px;border:1px solid var(--line);border-radius:50%}
+.hero .vinyl::after,.sleeve .vinyl::after{content:"";position:absolute;width:37%;aspect-ratio:1;border:8px solid var(--accent);border-radius:50%}
+.sleeve .vinyl{position:absolute;background:var(--paper)}
+.jacket{background:#a33020;box-shadow:none;border-radius:0;border:1px solid var(--ink)}
+.jacket::before,.jacket::after{display:none}.jacket img{border-radius:0;filter:grayscale(1);width:70px}
+.stat,.duration,.meter,.totalTime,.mobileLine{font-variant-numeric:tabular-nums}
+.rail,.rail i{border-radius:0}.rail{background:#d9cebb;height:4px}.rail i{background:var(--ok)}.personal i{background:var(--accent)}
+.tools{margin:21px 0 12px}.search input{padding-left:42px}
+#songs{gap:0;border-top:1px solid var(--ink)}
+.track{position:relative;background:transparent;border-radius:0;border-bottom:1px solid var(--line);padding-left:39px}
+.track[data-print-number]::before{content:attr(data-print-number);font:600 11px var(--mono);color:var(--dim);position:absolute;left:8px;top:50%;transform:translateY(-50%)}
+.cover{border-radius:2px;background:#d9cebb}.cover svg{color:#544636}
+.copy b{font-weight:720}.copy small{color:var(--dim)}
+.service a,.service span{min-height:40px}.service span{color:var(--dim)}.ya,.vk,.sp,.tab{color:var(--ink)}
+.control{color:var(--state);min-height:44px}.s3{--state:#625b50}
+.panel{border-radius:0;border-block:1px solid var(--line);background:var(--card)}
+dialog{background:var(--card);border:1px solid var(--ink);border-radius:3px;box-shadow:6px 6px 0 #25231f44}dialog::backdrop{background:#25231f92;backdrop-filter:none}
+.close{background:#e8dfd0;border-radius:2px}.section h3{color:var(--ink)}.choices [aria-pressed=true]{background:#e9dfcf}
+.notice{background:#ede2cb;color:var(--part);border-radius:0;border-left:3px solid var(--part)}#toast{color:#fff8ee;border-radius:2px}#groupLinkError{color:var(--bad)}
+details.memberProgress{border:0;border-radius:0;border-bottom:1px solid var(--line);background:transparent;margin-top:0;padding:0 4px}
+.memberProgress[open] summary{color:var(--accent)}.memberSongs h4{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.identChoice[aria-pressed=true]{background:var(--proof);border-color:var(--accent)}.identAvatar{border-radius:2px;background:var(--ink)}
+.guest .guestText small,.mobileLine .val{color:var(--dim)}
+@media(hover:hover){.track:hover,.chip:not(.active):hover,.soft:hover,.control:hover,.service a:hover,.identChoice:hover{background:#eae0cf}nav button:hover{color:var(--accent)}}
+@media(max-width:980px){.hero,.guest .hero{grid-template-columns:82px minmax(0,1fr) minmax(145px,28%);gap:17px}}
+@media(max-width:690px){
+ .wrap{width:calc(100% - 32px)}header{height:62px;margin-bottom:14px}.brand{font-size:20px}.brand img{width:23px;height:23px}
+ nav{background:var(--paper);backdrop-filter:none;border-top:1px solid var(--ink)}nav button.active{box-shadow:inset 0 -2px var(--accent)}
+ .hero,.guest .hero{grid-template-columns:minmax(0,1fr) 63px;gap:12px;padding:17px 14px}.hero .kicker{display:block;font-size:10px;margin-bottom:6px}.hero h1{font-size:clamp(32px,9vw,54px)}.hero p{margin-top:6px}
+ .gauges{margin-top:5px}.track,.guest .track{padding-left:25px;gap:7px}.track[data-print-number]::before{left:2px;font-size:10px}.track .cover{width:40px;height:40px}.track .info{gap:8px;min-height:48px}
+ .track>.control{border-radius:2px;min-width:44px;min-height:44px}.guest .expand{min-width:34px}
+ dialog{border-radius:2px 2px 0 0}.tabs{gap:6px}.chip{padding-inline:10px}
+}
+@media(max-width:360px){.brand img{display:none}.hero,.guest .hero{grid-template-columns:minmax(0,1fr) 44px}.hero .vinyl::after{border-width:5px}}
 </style></head>
-<body><main class="wrap"><p class="notice">Тестовая площадка. Здесь только пробные песни и отметки.</p>
+<body><main class="wrap">
 <header><div class="brand"><img src="./icon.svg" alt="">Сет-лист</div><nav id="nav" hidden></nav><div class="brandActions"><button id="installApp" class="soft" type="button" aria-haspopup="dialog">Установить</button><button id="who" class="who" hidden data-view="profile"></button></div></header>
 <section id="login"><div class="sleeve" aria-hidden="true"><div class="vinyl"></div><div class="jacket"><img src="./icon.svg" alt=""></div></div>
 <h1>Сет-лист</h1><p class="dim">Отмечай готовность песен вместе с группой. Аккаунт и пароль не нужны.</p>
@@ -83,7 +135,7 @@ body.guest .tabs{display:none}.guest .search{width:100%}.guest .guestText{color:
 <div class="tools"><label class="search"><input id="query" type="search" aria-label="Поиск" placeholder="Песня или исполнитель"></label><div class="tabs" id="tabs"></div></div>
 <div id="songs"></div></section><section id="other" hidden></section>
 <dialog id="groupLinkDialog" aria-labelledby="groupLinkTitle"><button class="close" id="closeGroupLink" type="button" aria-label="Закрыть">×</button><h2 id="groupLinkTitle">Открыть группу</h2><p class="dim identHint">Если значок открыл только репертуар, вставь сюда ссылку из чата группы. Это нужно один раз на этом устройстве.</p><form id="groupLinkForm" novalidate><label for="groupLinkInput">Ссылка из чата группы</label><input id="groupLinkInput" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Вставь ссылку целиком"><p id="groupLinkError" role="alert" hidden></p><button class="primary" type="submit">Показать прогресс</button></form></dialog><dialog id="installHelp" aria-labelledby="installTitle"><button class="close" id="closeInstall" type="button" aria-label="Закрыть">×</button><h2 id="installTitle">Установить «Сет-лист»</h2><p><strong>iPhone:</strong> открой сайт в Safari. Нажми «Поделиться» → «На экран Домой» → «Добавить».</p><p><strong>Android:</strong> открой ссылку в самом Chrome. Нажми ⋮ → «Установить и создать ярлык» → «Установить» (или сразу «Установить приложение»). «Создать ярлык» откроет сайт в браузере.</p><p class="dim">Открой установленное приложение. Если видишь только репертуар, нажми «Открыть группу» и вставь ссылку из чата. На Android ссылки на конкретные песни и табы откроются в установленных приложениях, если те поддерживают эту ссылку; иначе откроется сайт. Аккаунт не нужен.</p></dialog><dialog id="identityDialog" aria-labelledby="identTitle"><button class="close" id="closeIdent" type="button" aria-label="Закрыть">×</button><h2 id="identTitle">Кто ты?</h2><p class="dim identHint">Выбери себя один раз. Имя можно сменить в шапке.</p><div id="groupMember" class="identGrid"></div></dialog><div id="toast" role="status" hidden></div><dialog id="modal" aria-label="Карточка песни"></dialog>
-</main><script src="./vk-review.js"></script><script>window.API="https://svofwafxrhkfcoqkbyca.supabase.co/functions/v1/setlist-test/api";window.CATALOG="https://svofwafxrhkfcoqkbyca.supabase.co/functions/v1/setlist-test/catalog";</script><script>
+</main><script src="./vk-review.js"></script><script>window.API="https://svofwafxrhkfcoqkbyca.supabase.co/functions/v1/setlist/api";window.CATALOG="https://svofwafxrhkfcoqkbyca.supabase.co/functions/v1/setlist/catalog";</script><script>
 'use strict';
 const $=id=>document.getElementById(id);
 let names=[];
@@ -128,7 +180,7 @@ function services(t){
  return '<div class="service">'+link(t.url,'Яндекс','ya')+(data?.links?.vk?link(data.links.vk,'Плейлист VK','vk'):'')+link(t.spotify,/\/search/.test(t.spotify)?'Поиск Spotify':'Spotify','sp')+link(tabs,tabs?.includes('pattern=')?'Поиск табов':'Songsterr','tab')+'</div>';
 }
 const cover=(t,i)=>'<span class="cover" style="--tone:hsl('+(i*49+226)%360+' 43% 46%)">'+icon('music')+(url(t.cover)?'<img alt="" loading="lazy" src="'+url(t.cover)+'">':'')+'</span>';
-const storage={read(k){try{return localStorage.getItem('setlist-supabase-test.'+k)}catch{}},save(k,v){try{if(v===null)localStorage.removeItem('setlist-supabase-test.'+k);else localStorage.setItem('setlist-supabase-test.'+k,v)}catch{}}};
+const storage={read(k){try{return localStorage.getItem('setlist-supabase.'+k)}catch{}},save(k,v){try{if(v===null)localStorage.removeItem('setlist-supabase.'+k);else localStorage.setItem('setlist-supabase.'+k,v)}catch{}}};
 const watching=()=>data?.readOnly===true;
 let selectedMember='', guest=false,data=null, token='', cookieMode=false, view='library', filter=0, busy=false, offline=false, opened=null, timer, invite='', snapshot='', epoch=0;
 const me=()=>names.indexOf(data.me), admin=()=>!!data?.admin&&data?.me===names[0];
@@ -283,7 +335,7 @@ function drawGuest(){
  list();
 }
 function guestTrack(t,i){
- return '<article class="track"><button class="info" data-track="'+i+'">'+cover(t,i)+'<span class="copy"><b>'+esc(t.title)+'</b><small>'+esc(t.artist)+'</small></span><span class="duration">'+time(t.duration)+'</span></button>'+services(t)+'<button data-track="'+i+'" class="expand" aria-label="Подробнее">'+icon('down')+'</button></article>'
+ return '<article class="track" data-print-number="'+String(i+1).padStart(2,'0')+'"><button class="info" data-track="'+i+'">'+cover(t,i)+'<span class="copy"><b>'+esc(t.title)+'</b><small>'+esc(t.artist)+'</small></span><span class="duration">'+time(t.duration)+'</span></button>'+services(t)+'<button data-track="'+i+'" class="expand" aria-label="Подробнее">'+icon('down')+'</button></article>'
 }
 function list(){
  const q=$('query').value.trim().toLowerCase().replaceAll('ё','е');
@@ -292,8 +344,8 @@ function list(){
   if(guest)return (t.title+' '+t.artist).toLowerCase().replaceAll('ё','е').includes(q)?guestTrack(t,i):'';
   let state=t.states[me()],ready=score(t.states);
   if(![true,state===2,state===1,state===0,isReady(t.states)][filter]||!(t.title+' '+t.artist).toLowerCase().replaceAll('ё','е').includes(q))return '';
-  if(watching())return '<article class="track"><button class="info" data-track="'+i+'">'+cover(t,i)+'<span class="copy"><b>'+esc(t.title)+'</b><small>'+esc(t.artist)+' · '+time(t.duration)+'</small></span></button>'+flag(t.states)+'<button class="expand" data-track="'+i+'" aria-label="Подробнее">'+icon('down')+'</button></article>';
-  return '<article class="track"><button class="info" data-track="'+i+'">'+cover(t,i)+'<span class="copy"><b>'+esc(t.title)+'</b><small>'+esc(t.artist)+'</small>'+flag(t.states)+'<span class="mobileLine" hidden>'+time(t.duration)+bar(ready)+'<span class="val">'+pct(ready)+'</span></span></span><span class="duration">'+time(t.duration)+'</span></button>'+services(t)+'<span class="meter" aria-label="Готовность группы">'+pct(ready)+bar(ready)+'</span><button aria-label="'+esc(t.title)+' — '+statuses[state]+'" class="control s'+state+'" data-quick="'+i+'"><span class="dot"></span><span>'+statuses[state]+'</span>'+icon('down')+'</button></article>'
+  if(watching())return '<article class="track" data-print-number="'+String(i+1).padStart(2,'0')+'"><button class="info" data-track="'+i+'">'+cover(t,i)+'<span class="copy"><b>'+esc(t.title)+'</b><small>'+esc(t.artist)+' · '+time(t.duration)+'</small></span></button>'+flag(t.states)+'<button class="expand" data-track="'+i+'" aria-label="Подробнее">'+icon('down')+'</button></article>';
+  return '<article class="track" data-print-number="'+String(i+1).padStart(2,'0')+'"><button class="info" data-track="'+i+'">'+cover(t,i)+'<span class="copy"><b>'+esc(t.title)+'</b><small>'+esc(t.artist)+'</small>'+flag(t.states)+'<span class="mobileLine" hidden>'+time(t.duration)+bar(ready)+'<span class="val">'+pct(ready)+'</span></span></span><span class="duration">'+time(t.duration)+'</span></button>'+services(t)+'<span class="meter" aria-label="Готовность группы">'+pct(ready)+bar(ready)+'</span><button aria-label="'+esc(t.title)+' — '+statuses[state]+'" class="control s'+state+'" data-quick="'+i+'"><span class="dot"></span><span>'+statuses[state]+'</span>'+icon('down')+'</button></article>'
  }).join('')||'<div class="empty dim">Нет подходящих песен</div>';
 }
 function details(id,compact=false){
