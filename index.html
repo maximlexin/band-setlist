@@ -22,7 +22,11 @@
   const dialog=document.getElementById('themeDialog');
   const choices=Array.from(dialog.querySelectorAll('[data-theme-choice]'));
   function sync(){choices.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeChoice===mode)))}
-  document.getElementById('themeButton').addEventListener('click',function(){sync();dialog.showModal()});
+  function openTheme(){sync();if(!dialog.open)dialog.showModal()}
+  document.getElementById('themeButton').addEventListener('click',openTheme);
+  document.addEventListener('click',function(event){
+   if(event.target.closest('button[data-open-theme]'))openTheme();
+  });
   document.getElementById('closeTheme').addEventListener('click',function(){dialog.close()});
   choices.forEach(b=>b.addEventListener('click',function(){
    mode=b.dataset.themeChoice;
@@ -161,6 +165,9 @@ details.memberProgress{border:0;border-radius:0;border-bottom:1px solid var(--li
 #themeButton{width:44px;min-height:44px;flex:none;padding:0}
 #themeButton svg{width:18px;height:18px}
 #themeDialog{max-width:380px}
+.profileSettings button{width:100%;min-height:44px;justify-content:space-between;text-align:left;padding:10px 12px;font-size:15px}
+.profileSettings button svg{flex:none}
+.profileSettings p{margin-top:8px}
 .themeModes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:18px}
 .themeModes button{padding:9px 5px}
 .themeModes [aria-pressed=true]{border-color:var(--accent);background:var(--proof);color:var(--accent)}
@@ -354,7 +361,9 @@ function draw(){
   let {links={},log=[],last}=data.admin;
   body='<p class="dim">Обновление · '+esc(last||'нет данных')+'</p><button id="sync" class="primary" '+(offline||data.admin.syncEnabled===false?'disabled':'')+'>Синхронизировать</button><p class="dim">Яндекс → Сет-лист. Перед записью появится список изменений. Spotify и VK обновляются отдельно.</p><details class="section"><summary>Если источник недоступен</summary><p>Сохрани полный ответ Яндекса в формате JSON и выбери файл для сверки.</p><a target="_blank" rel="noopener noreferrer" href="https://api.music.yandex.net/users/1494294599/playlists/1017">Данные плейлиста</a> <button class="soft" id="fileSync">Выбрать JSON</button></details>'+(data.admin.syncEnabled===false?'<p class="dim">Синхронизация музыки пока выключена.</p>':'')+'<div class="section"><h3>Сервисы</h3><div class="service">'+link(links.yandex,'Яндекс','ya')+link(links.vk,'VK','vk')+link(links.spotify,'Spotify','sp')+link(links.sheet,'Таблица')+'</div><p class="dim">Серым отмечены недоступные ссылки.</p></div><div class="section"><h3>Приглашения</h3>'+names.slice(1).map(n=>'<div class="between member">'+esc(n)+'<button class="soft" data-rotate="'+esc(n)+'" '+(offline?'disabled':'')+'>Новая ссылка</button></div>').join('')+(invite?'<input id="invite" readonly aria-label="Личная ссылка участника" value="'+esc(invite)+'"><button class="soft" id="copy">Скопировать ссылку</button>':'')+'</div><details class="section"><summary>Журнал синхронизации</summary><pre>'+esc(Array.isArray(log)?log.join('\n'):log)+'</pre></details>'+spotifyReview(tracks,data.admin.spotify)+vkReview(tracks,links);
  }else{
+  const settings='<section class="section profileSettings" aria-labelledby="profileSettingsTitle"><h3 id="profileSettingsTitle">Настройки</h3><button class="soft" type="button" data-open-theme aria-haspopup="dialog" aria-controls="themeDialog">Цветовая тема'+icon('down')+'</button><p class="dim">Тема сохраняется на этом устройстве.</p></section>';
   body=watching()?'<p class="dim">Общая ссылка группы. Чтобы поставить отметку, открой песню и выбери своё имя.</p><button class="soft" id="exit">Закрыть режим группы</button>':'<p class="dim">'+(admin()?'Администратор':'Участник группы')+'</p>'+gauge('Мои партии',score(personal),'personal')+'<p>Выучено '+personal.filter(x=>x===2).length+' · Осталось '+personal.filter(x=>x<2).length+'</p><div class="section"><h3>Метки готовности</h3>'+statuses.map((x,i)=>'<div class="member s'+i+'"><span class="dot"></span> '+x+'</div>').join('')+'</div><div class="row section"><button class="soft" id="reload">Обновить</button><button class="soft" id="exit">Выйти</button></div>';
+  body=settings+body;
  }
  $('other').innerHTML='<div class="panel"><h2>'+title+'</h2>'+body+'</div>';
 }
