@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111315"><meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Сет-лист">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg"><link rel="apple-touch-icon" href="./icon-192.png"><title>Сет-лист</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--bg:#111315;--card:#1b1e20;--line:#ffffff14;--dim:#a6adb0;--accent:#b9fe6d;--ok:#70e6a1;--bad:#ff8c84;--part:#ffd169}
+body{margin:0;background:var(--bg);color:#f5f7f8;font:15px/1.4 system-ui,Arial,sans-serif;min-height:100dvh;padding-top:env(safe-area-inset-top)}
+button,input,a,select{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,a{cursor:pointer;background:none;border:0;text-decoration:none;padding:0;transition:.18s ease;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px}
+button:active,a:active{transform:scale(.97)}
+button:disabled,button[aria-disabled=true]{opacity:.5;cursor:default}
+input{width:100%;border:1px solid var(--line);border-radius:14px;background:#ffffff08;padding:13px 15px;font-size:16px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3,p{margin:0} h1{font-size:clamp(34px,4vw,47px);letter-spacing:-.05em;line-height:1.13}h2{font-size:25px;line-height:1.2;letter-spacing:-.035em} h3{font-size:17px}
+svg{width:21px;height:21px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+small,.dim{color:var(--dim)} small{font-size:13px} [hidden]{display:none!important}
+.wrap{width:min(1050px,93%);margin:auto}header,.row,.between,.brand,nav,.search,.service,.who,.tabs,.stat{display:flex;align-items:center;gap:12px}
+header,.between{justify-content:space-between}header{height:82px;margin-bottom:12px}
+.brand{font-weight:770;font-size:21px;letter-spacing:-.04em;gap:10px}
+.brand img{width:34px;height:34px}nav{gap:26px}nav button{color:var(--dim);font-weight:550;font-size:14px}nav button.active{color:var(--accent)}
+.who{font-size:14px;gap:8px}.avatar{display:grid;place-items:center;min-width:36px;height:36px;font-weight:650;border-radius:50%;background:#c9b9ff;color:#261c3a}
+.primary,.soft,.chip,.control{border-radius:13px;font-size:14px;font-weight:610;padding:10px 16px}
+.primary{background:var(--accent);color:#1a240d}.soft,.chip{background:#ffffff0b}
+.hero,.panel{background:var(--card);border-radius:23px;padding:26px}
+.hero{background:radial-gradient(ellipse at 92% 10%,#343f2b,transparent 65%),#202520;display:grid;grid-template-columns:145px 1fr minmax(210px,30%);align-items:center;gap:28px;position:relative;overflow:hidden}
+.hero p{margin:8px 0 0;color:#d4dacf}.hero .kicker,.kicker{color:var(--accent);font-weight:650;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.vinyl{width:100%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#111 3%,#e0ffab 3.5%,#baff6d 24%,#151816 24.5%,transparent 26%),conic-gradient(from 25deg,#151515,#777a762e 14%,#151515 25%,#151515 50%,#777a762e 64%,#151515 75%),repeating-radial-gradient(circle,#1e2221 0 1px,#484b48 1.5px 2px);box-shadow:0 12px 25px #0005,inset 0 0 0 2px #0e100e}
+.gauges{display:grid;gap:18px}.stat{justify-content:space-between;font-size:14px;font-weight:570}.stat b{font-variant-numeric:tabular-nums}
+.rail{display:block;height:6px;border-radius:6px;background:#ffffff1a;overflow:hidden;margin-top:8px}.rail i{display:block;background:var(--accent);height:100%;border-radius:6px;transition:width .3s}.personal i{background:#c8b7ff}
+.tools{display:flex;align-items:center;justify-content:space-between;margin:22px 0 16px;gap:16px}.tabs{gap:7px;overflow:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.chip{white-space:nowrap;min-height:40px;border-radius:25px;font-size:13px;font-weight:500;padding:9px 14px}.chip.active{background:#f4f6f7;color:#151618}
+.search{width:270px;position:relative;flex:none}.search svg{position:absolute;left:15px;color:var(--dim);width:18px}.search input{padding:10px 12px 10px 42px;border-radius:24px}
+#songs{display:grid;gap:6px;padding-bottom:32px}.track{display:flex;align-items:center;gap:20px;min-width:0;background:#ffffff04;border-radius:14px;padding:10px 16px 10px 12px;transition:background .2s}
+.info{flex:1;justify-content:start;min-width:0;text-align:left;gap:14px}.cover{flex:none;display:grid;place-items:center;overflow:hidden;position:relative;width:55px;height:55px;border-radius:10px;background:linear-gradient(145deg,var(--tone),#18181f)}.cover img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover}.cover svg{width:26px;height:26px;color:#ffffffcb}
+.copy{display:grid;gap:4px;min-width:0;flex:1}.copy b,.copy small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.copy b{font-size:16px;letter-spacing:-.02em}
+.duration{font-variant-numeric:tabular-nums;font-size:13px;color:var(--dim)}.meter{width:95px;text-align:right;font-size:13px}.meter .rail{height:4px;margin-top:5px}
+.service{gap:6px;flex-wrap:wrap}.service a,.service span{display:inline-flex;align-items:center;justify-content:center;min-width:39px;min-height:39px;border:1px solid var(--line);border-radius:11px;font-size:13px;font-weight:650;padding:0 9px}.service span{color:#757c80;border-style:dashed}
+.ya{color:#ffdc63}.vk{color:#6fb1ff}.sp{color:var(--ok)}.tab{color:#c6b8ff}
+.control{min-width:151px;justify-content:flex-start;background:#ffffff09;color:var(--state);font-size:13px;padding:10px 12px;white-space:nowrap}.control svg{margin-left:auto;width:16px}.dot{display:inline-block;width:9px;height:9px;background:var(--state);border-radius:50%;flex:none}
+.s0{--state:var(--bad)}.s1{--state:var(--part)}.s2{--state:var(--ok)}.s3{--state:#acb0b6}
+dialog{background:#202326;color:inherit;border:1px solid #ffffff0f;padding:22px;border-radius:24px;width:min(470px,94vw);max-height:92dvh;overflow:auto;overscroll-behavior:contain}
+dialog[open]{animation:arrive .22s ease-out}dialog::backdrop{background:#030507b8;backdrop-filter:blur(7px)}body:has(dialog[open]){overflow:hidden}
+@keyframes arrive{from{opacity:0;transform:translateY(12px)}}
+.close{position:absolute;right:13px;top:13px;width:42px;background:#ffffff09;border-radius:50%}
+.detailTitle{padding-right:36px;overflow-wrap:anywhere}.detailTitle .cover{width:77px;height:77px}.detailTitle h2{font-size:21px;margin-bottom:4px}
+.section{margin-top:22px}.section h3{font-size:14px;margin-bottom:10px;color:#c0c6c8}.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}.choices button{min-width:0;min-height:47px;border:1px solid transparent}.choices [aria-pressed=true]{border-color:var(--state)}
+.member{padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.member:last-child{border-bottom:0}.member span{color:var(--state);font-size:13px}
+#login{width:min(430px,93%);margin:clamp(22px,6vh,60px) auto 0;padding:24px 24px 44px;text-align:center}
+.sleeve{width:245px;height:180px;position:relative;margin:0 auto 30px}.sleeve .vinyl{width:172px;position:absolute;top:4px;right:0}
+.jacket{width:180px;height:180px;background:linear-gradient(130deg,#d4ff96,#a8eb58);position:absolute;overflow:hidden;border-radius:8px;display:grid;place-items:center;box-shadow:6px 12px 32px #0005;transform:rotate(-7deg)}
+.jacket:before,.jacket:after{content:"";position:absolute;width:190px;height:95px;border-radius:50%;border:2px solid #182009;transform:rotate(-54deg)}.jacket:after{transform:rotate(54deg)}.jacket img{width:98px;border-radius:100%;position:relative;z-index:2}
+#login p{margin:14px auto 24px;max-width:320px}form{display:grid;gap:12px}form .primary{min-height:49px;font-size:16px}#message{font-size:14px;color:var(--bad);margin-top:16px;overflow-wrap:anywhere}
+.panel{max-width:700px;margin:0 auto 18px}.panel p{margin:10px 0}.panel .between{flex-wrap:wrap}.panel a,.panel button{min-height:44px}
+#other{padding-bottom:35px}.notice{padding:12px;background:#ffdd7518;color:var(--part);border-radius:12px;margin:10px 0;font-size:14px}
+#toast{position:fixed;bottom:calc(86px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--accent);color:#131813;padding:12px 18px;border-radius:16px;max-width:90%;width:max-content;box-shadow:0 6px 26px #0005;font-weight:580;font-size:14px;z-index:15}
+.totalTime{margin-top:5px;font-weight:650;font-variant-numeric:tabular-nums}.readyBadge{display:inline-block;font-size:12px;font-weight:650;color:var(--part)}.readyBadge.yes{color:var(--ok)}
+.comment,pre{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:10px;font:inherit}.empty{text-align:center;padding:35px}
+.error{margin-top:12px;color:var(--bad);overflow-wrap:anywhere}#notice{position:sticky;top:5px;z-index:3}
+@media (hover:hover){.track:hover,.chip:not(.active):hover,.soft:hover,.control:hover,.service a:hover{background:#ffffff14}.primary:hover{filter:brightness(.92)}nav button:hover{color:white}}
+@media(max-width:980px){.hero{grid-template-columns:104px 1fr 200px;gap:18px}.track{gap:13px}.tools{align-items:stretch;flex-direction:column;gap:12px}.search{width:100%}.meter{width:76px}.track>.service{display:none}}
+@media(max-width:690px){.wrap{width:calc(100% - 32px)}header{height:64px;margin-bottom:7px}.brand{font-size:19px}.brand img{width:31px;height:31px}.who{font-size:13px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#181b1cf7;backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 10px calc(7px + env(safe-area-inset-bottom));justify-content:space-evenly;z-index:10;gap:0}nav button{flex-direction:column;font-size:11px;gap:4px;flex:1}
+.hero{grid-template-columns:1fr 80px;gap:18px 6px;padding:19px;border-radius:19px}.hero .vinyl{grid-area:1 / 2}.hero h1{font-size:29px}.hero .kicker{display:none}.hero p{font-size:13px}.gauges{grid-column:span 2;grid-template-columns:1fr 1fr}.stat{font-size:12px;gap:5px}.tools{margin:16px 0 12px}.tabs{margin-right:-16px;padding-right:16px}.track{gap:10px;padding:10px 0;background:none;border-bottom:1px solid var(--line);border-radius:0}.info{gap:10px}.cover{width:55px;height:55px}.copy b{font-size:15px}.duration{display:none}.copy small{font-size:12px}.track>.meter{display:none}.track>.control{min-width:43px;width:43px;min-height:43px;border-radius:50%;padding:0;justify-content:center;background:color-mix(in srgb,var(--state) 12%,transparent)}.track>.control .dot{width:15px;height:15px}.track>.control span:not(.dot),.track>.control svg{display:none}.mobileLine{display:flex!important;align-items:center;gap:9px;font-size:11px;color:var(--dim)}.mobileLine .rail{width:60px;height:4px;margin:0}.mobileLine .val{color:#e1e8e8}#songs,#other{padding-bottom:calc(105px + env(safe-area-inset-bottom))}dialog{border-radius:23px 23px 0 0;margin:auto auto 0;width:100vw;max-width:100%;padding:22px 18px calc(20px + env(safe-area-inset-bottom))}.panel{padding:19px}#login{padding:15px 0}.sleeve{scale:.84;margin-bottom:15px}}
+@media(max-width:360px){.hero{grid-template-columns:1fr 56px;padding:14px}.gauges{gap:9px}.hero h1{font-size:25px}.stat{font-size:11px}.choices button{font-size:12px;padding:8px}.detailTitle .cover{width:52px;height:52px}}
+#installHelp{max-width:500px}#installHelp h2{margin-bottom:14px}#installHelp p{margin:12px 0}.standalone #installApp{display:none}.brandActions{display:flex;align-items:center;gap:6px}#installApp{min-height:42px;padding:0 10px;white-space:nowrap} @media(max-width:410px){#installApp{font-size:12px;padding:0 8px}}
+#identityDialog{max-width:460px}.identHint{margin-top:7px}.identGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:18px}.identChoice{justify-content:flex-start;padding:11px 9px;border-radius:13px;border:1px solid var(--line);background:#ffffff08;font-weight:650;min-height:51px;gap:8px}.identChoice[aria-pressed=true]{color:var(--accent);border-color:#b9fe6d80;background:#b9fe6d11}.identAvatar{border-radius:50%;width:30px;height:30px;flex:none;display:grid;place-items:center;background:hsl(var(--ident) 40% 24%);color:#fff}.identBar{display:flex;align-items:center;margin-bottom:8px;gap:8px}.identBar button{margin-left:auto}.who{white-space:nowrap} 
+#groupLinkDialog{max-width:460px}#groupLinkForm{display:grid;gap:12px;margin-top:16px}#groupLinkForm input{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:#ffffff0b;color:inherit}#groupLinkError{color:#ffb6a8;margin:0}.guestActions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+details.memberProgress{padding:0 12px 0;margin-top:9px;border:1px solid var(--line);border-radius:13px;background:#ffffff06}.memberProgress summary{display:grid;grid-template-columns:1fr 22px;gap:12px;align-items:center;cursor:pointer;min-height:64px;padding:12px 0;list-style:none}.memberProgress summary::-webkit-details-marker{display:none}.memberProgress summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.memberProgress summary svg{width:18px;height:18px;transition:transform .15s}.memberProgress[open] summary svg{transform:rotate(180deg)}.memberProgress .rail{width:100%}.memberProgress small{display:block;color:var(--dim);margin-top:5px}.memberSongs{padding-bottom:12px;border-top:1px solid var(--line)}.memberSongs h4{margin:12px 0 5px;font-size:14px}.memberSongs ul{margin:0;padding:0;list-style:none}.memberSongs li+li{border-top:1px solid var(--line)}.memberSong{display:block;width:100%;padding:8px 0;border:none;text-align:left;background:none;min-height:44px}.memberSong strong,.memberSong span{display:block;overflow-wrap:anywhere}.memberSong span{font-size:13px;color:var(--dim);margin-top:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body.guest .tabs{display:none}.guest .search{width:100%}.guest .guestText{color:var(--accent);font-weight:600}.guest .guestText small{font-weight:400;color:#d4dacf}.guest .duration{display:inline}.expand{width:30px;color:var(--dim)}.guest .track>.service{min-width:355px;justify-content:flex-end}.guest .hero{grid-template-columns:125px 1fr auto}.guest .hero .gauges{text-align:right}
+@media(max-width:980px){.guest .track>.service{display:none}.guest .hero{grid-template-columns:94px 1fr auto}}
+@media(max-width:690px){.guest .hero{grid-template-columns:1fr 84px;gap:12px}.guest .hero .gauges{text-align:left}.guestText br{display:none}.guestText small:before{content:' · '}.guestText{font-size:13px}.guestText small{text-transform:lowercase}.guest .track{gap:4px}.guest #songs{padding-bottom:32px}.guest .track>.service{display:none}.guest .expand{width:24px}}
+</style></head>
+<body><main class="wrap"><p class="notice">Тестовая площадка. Здесь только пробные песни и отметки.</p>
+<header><div class="brand"><img src="./icon.svg" alt="">Сет-лист</div><nav id="nav" hidden></nav><div class="brandActions"><button id="installApp" class="soft" type="button" aria-haspopup="dialog">Установить</button><button id="who" class="who" hidden data-view="profile"></button></div></header>
+<section id="login"><div class="sleeve" aria-hidden="true"><div class="vinyl"></div><div class="jacket"><img src="./icon.svg" alt=""></div></div>
+<h1>Сет-лист</h1><p class="dim">Отмечай готовность песен вместе с группой. Аккаунт и пароль не нужны.</p>
+<div class="guestActions"><button type="button" class="primary" data-open-group>Открыть группу</button><button type="button" id="guest" class="soft">Только репертуар</button></div>
+<div id="message" role="alert"></div></section>
+<div id="notice" class="notice" hidden></div>
+<section id="library" hidden><div class="hero"><div class="vinyl" aria-hidden="true"></div><div><div class="kicker">Сет-лист</div><h1>Репертуар</h1><p id="count"></p><p id="totalTime" class="totalTime"></p></div><div class="gauges" id="gauges"></div></div>
+<div class="tools"><label class="search"><input id="query" type="search" aria-label="Поиск" placeholder="Песня или исполнитель"></label><div class="tabs" id="tabs"></div></div>
+<div id="songs"></div></section><section id="other" hidden></section>
+<dialog id="groupLinkDialog" aria-labelledby="groupLinkTitle"><button class="close" id="closeGroupLink" type="button" aria-label="Закрыть">×</button><h2 id="groupLinkTitle">Открыть группу</h2><p class="dim identHint">Если значок открыл только репертуар, вставь сюда ссылку из чата группы. Это нужно один раз на этом устройстве.</p><form id="groupLinkForm" novalidate><label for="groupLinkInput">Ссылка из чата группы</label><input id="groupLinkInput" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Вставь ссылку целиком"><p id="groupLinkError" role="alert" hidden></p><button class="primary" type="submit">Показать прогресс</button></form></dialog><dialog id="installHelp" aria-labelledby="installTitle"><button class="close" id="closeInstall" type="button" aria-label="Закрыть">×</button><h2 id="installTitle">Установить «Сет-лист»</h2><p><strong>iPhone:</strong> открой сайт в Safari. Нажми «Поделиться» → «На экран Домой» → «Добавить».</p><p><strong>Android:</strong> открой ссылку в самом Chrome. Нажми ⋮ → «Установить и создать ярлык» → «Установить» (или сразу «Установить приложение»). «Создать ярлык» откроет сайт в браузере.</p><p class="dim">Открой установленное приложение. Если видишь только репертуар, нажми «Открыть группу» и вставь ссылку из чата. На Android ссылки на конкретные песни и табы откроются в установленных приложениях, если те поддерживают эту ссылку; иначе откроется сайт. Аккаунт не нужен.</p></dialog><dialog id="identityDialog" aria-labelledby="identTitle"><button class="close" id="closeIdent" type="button" aria-label="Закрыть">×</button><h2 id="identTitle">Кто ты?</h2><p class="dim identHint">Выбери себя один раз. Имя можно сменить в шапке.</p><div id="groupMember" class="identGrid"></div></dialog><div id="toast" role="status" hidden></div><dialog id="modal" aria-label="Карточка песни"></dialog>
+</main><script src="./vk-review.js"></script><script>window.API="https://svofwafxrhkfcoqkbyca.supabase.co/functions/v1/setlist-test/api";window.CATALOG="https://svofwafxrhkfcoqkbyca.supabase.co/functions/v1/setlist-test/catalog";</script><script>
+'use strict';
+const $=id=>document.getElementById(id);
+let names=[];
+const statuses=['Не выучил','Не доучил','Выучил','Нет партии'], filters=['Все','Выученные','Недоученные','Невыученные','Готовы группой'];
+const paths={search:'M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0',music:'M9 17V5l12-2v12 M9 17a3 3 0 1 1-6 0 3 3 0 0 1 6 0 M21 15a3 3 0 1 1-6 0 3 3 0 0 1 6 0',down:'M6 9l6 6 6-6',close:'M5 5l14 14M19 5L5 19',group:'M4 20v-6m5 6V7m6 13V4m5 16V9',profile:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M4 21a8 7 0 1 1 16 0',admin:'M3 7h6m4 0h8M3 17h10m4 0h4M13 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0'};
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>';
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
+const url=u=>{try{let v=new URL(u);return v.protocol==='https:'?esc(v.href):''}catch{return ''}};
+const pct=n=>Number((n*100).toFixed(1)).toLocaleString('ru-RU')+'%';
+const score=a=>{let b=a.filter(x=>x!==3);return b.length?b.reduce((n,x)=>n+x,0)/(2*b.length):0};
+const isReady=a=>Array.isArray(a)&&a.some(x=>x===2)&&a.every(x=>x===2||x===3);
+const flag=a=>'<span class="readyBadge'+(isReady(a)?' yes':'')+'">'+(isReady(a)?'Готова':'Не готова')+'</span>';
+const time=t=>{let s=Math.round(t||0);return [Math.floor(s/3600)||null,Math.floor(s/60)%60,s%60].filter(v=>v!==null).map((v,i)=>i?String(v).padStart(2,'0'):v).join(':')};
+const pron=(n,f=['песня','песни','песен'])=>n+' '+f[new Intl.PluralRules('ru').select(n)==='one'?0:new Intl.PluralRules('ru').select(n)==='few'?1:2];
+const bar=(n,cls='')=>'<span class="rail '+cls+'"><i style="width:'+100*n+'%"></i></span>';
+const gauge=(label,n,cls='')=>'<div><div class="stat"><span>'+label+'</span><b>'+pct(n)+'</b></div>'+bar(n,cls)+'</div>';
+const androidDevice=navigator.userAgentData?.platform==='Android'||/Android/i.test(navigator.userAgent||'');
+function androidDestination(href){
+ try{
+  const u=new URL(href);
+  if(u.protocol!=='https:'||u.port||u.username||u.password||u.hash)return null;
+  let app='';
+  if(u.hostname==='open.spotify.com'&&/^\/(track|playlist|album)\/[a-z0-9]{22}\/?$/i.test(u.pathname))app='com.spotify.music';
+  if(u.hostname==='music.yandex.ru'&&/^\/(?:album\/\d+(?:\/track\/\d+)?|playlists\/[a-f0-9-]{36})\/?$/i.test(u.pathname))app='ru.yandex.music';
+  if(['songsterr.com','www.songsterr.com'].includes(u.hostname)&&/^\/a\/wsa\/[^?#;]+-s\d+\/?$/i.test(u.pathname))app='com.songsterr';
+  if(app){
+   const path=u.pathname+u.search;
+   return 'intent://'+u.host+path.replaceAll(';','%3B')+'#Intent;scheme=https;package='+app+';S.browser_fallback_url='+encodeURIComponent(u.href)+';end';
+  }
+  if(['vk.ru','vk.com'].includes(u.hostname)&&/^\/music\/playlist\/\d+_\d+_[\da-f]+\/?$/i.test(u.pathname))return u.href;
+  return null;
+ }catch{return null}
+}
+function link(href,label,cls=''){
+ const web=url(href);
+ if(!web)return '<span title="Нет подтверждённой ссылки" aria-label="'+label+' недоступно">'+label+'</span>';
+ const target=androidDevice?androidDestination(href):null;
+ return '<a href="'+(target?esc(target):web)+'" '+(target?'':'target="_blank" ')+'rel="noopener noreferrer" class="'+cls+'">'+label+'</a>';
+}
+function services(t){
+ let tabs=typeof t.tabs==='object'?t.tabs?.url:t.tabs;
+ return '<div class="service">'+link(t.url,'Яндекс','ya')+(data?.links?.vk?link(data.links.vk,'Плейлист VK','vk'):'')+link(t.spotify,/\/search/.test(t.spotify)?'Поиск Spotify':'Spotify','sp')+link(tabs,tabs?.includes('pattern=')?'Поиск табов':'Songsterr','tab')+'</div>';
+}
+const cover=(t,i)=>'<span class="cover" style="--tone:hsl('+(i*49+226)%360+' 43% 46%)">'+icon('music')+(url(t.cover)?'<img alt="" loading="lazy" src="'+url(t.cover)+'">':'')+'</span>';
+const storage={read(k){try{return localStorage.getItem('setlist-supabase-test.'+k)}catch{}},save(k,v){try{if(v===null)localStorage.removeItem('setlist-supabase-test.'+k);else localStorage.setItem('setlist-supabase-test.'+k,v)}catch{}}};
+const watching=()=>data?.readOnly===true;
+let selectedMember='', guest=false,data=null, token='', cookieMode=false, view='library', filter=0, busy=false, offline=false, opened=null, timer, invite='', snapshot='', epoch=0;
+const me=()=>names.indexOf(data.me), admin=()=>!!data?.admin&&data?.me===names[0];
+const vkReviewKey='vkManualSnapshotV1';
+function vkPrior(){
+ try{const p=JSON.parse(storage.read(vkReviewKey));return p&&Number.isFinite(p.at)&&vkTrackSnapshot(p.tracks)?p:null}catch{return null}
+}
+function vkReview(tracks,links){
+ if(!admin()||!links.vk)return '';
+ const desired=vkTrackSnapshot(tracks);if(!desired)return '';
+ const prior=vkPrior(), diff=prior?vkManualDiff(prior.tracks,desired):null;
+ const trackLabel=t=>esc(t.artist+' — '+t.title);
+ const rows=a=>a.length?'<ul>'+a.map(t=>'<li>'+trackLabel(t)+'</li>').join('')+'</ul>':'<p class="dim">Нет</p>';
+ const report=diff?'<p class="dim">Последняя ручная сверка: '+esc(new Date(prior.at).toLocaleString('ru-RU'))+'</p>'+
+   '<h4>Добавить в VK</h4>'+rows(diff.add)+'<h4>Убрать из VK</h4>'+rows(diff.remove)+
+   (diff.reorder?'<p>Порядок изменился. Возьми новый порядок из списка ниже.</p>':'')+
+   (!diff.add.length&&!diff.remove.length&&!diff.reorder?'<p>После последней сверки изменений нет.</p>':''):
+   '<p>На этом устройстве пока нет сохранённой сверки. Открой VK и сравни его с порядком ниже.</p>';
+ return '<details class="section" id="vkReview"><summary>Ручная сверка VK</summary><p class="dim">Приложение не изменяет плейлист VK. Сверка сохраняется только на этом устройстве.</p>'+
+   '<div class="service">'+link(links.vk,'Открыть существующий плейлист VK','vk')+'</div>'+report+
+   '<h4>Порядок в Сет-листе</h4><ol>'+desired.map(t=>'<li>'+trackLabel(t)+'</li>').join('')+'</ol>'+
+   '<button class="soft" type="button" id="vkConfirm" '+(offline?'disabled':'')+'>Подтвердить, что VK совпадает</button></details>';
+}
+function toast(text){$('toast').hidden=false;$('toast').textContent=text;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,3600)}
+function clean(){
+ epoch++;guest=false;selectedMember='';if($('identityDialog').open)$('identityDialog').close();document.body.classList.remove('guest');token='';cookieMode=false;data=null;names=[];busy=false;offline=false;opened=null;invite='';snapshot='';filter=0;view='library';
+ for(let k of ['token','cache'])storage.save(k,null);
+ $('modal').close();$('modal').innerHTML='';$('other').innerHTML='';$('songs').innerHTML='';$('query').value='';$('message').textContent='';
+ for(let k of ['library','other','nav','who','notice','toast'])$(k).hidden=true;
+ $('login').hidden=false;
+}
+function validate(d){
+ if(!d||!Array.isArray(d.members)||d.members.length!==5||d.members.some(x=>typeof x!=='string')||!(d.readOnly===true?d.me===null:d.members.includes(d.me))||!Array.isArray(d.tracks)||!d.tracks.every(t=>t.id!=null&&Array.isArray(t.states)&&t.states.length===5&&t.states.every(s=>[0,1,2,3].includes(s))))throw Error('Неверный формат ответа. Обратись к администратору.');
+}
+async function request(action='list',args={},silent=false){
+ if((!token&&!cookieMode)||busy)return;
+ busy=true;const key=epoch, start=token, ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),action==='sync'?120000:30000);
+ if(!data){$('login').hidden=false;$('message').textContent='Открываем твой Сет-лист…';}
+ if(action==='set')$('modal').querySelectorAll('[data-set]').forEach(x=>x.disabled=true);
+ if(action==='sync')$('sync').textContent='Обновляем…';
+ let denied=false, choose=false;
+ try{
+  let res=await fetch(window.API||'./api',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token:start,...args}),cache:'no-store',credentials:'same-origin',signal:ctrl.signal});
+  if(key!==epoch)return;
+  denied=[401,403].includes(res.status);
+  if(!res.ok){
+   if(res.status===405||res.status===404)throw Error('Запись статусов пока не подключена. Репертуар можно открыть без входа.');
+   if(res.status===401&&!start&&action==='list'&&!data){clean();return;}
+   const problem=await res.json().catch(()=>null);
+   throw Error(denied?'Ссылка больше не действует. Попроси новую у администратора.':typeof problem?.error==='string'?problem.error:'Сервис недоступен. Попробуй позже.');
+  }
+  const d=await res.json();
+  if(d.plan&&key===epoch&&admin()){
+   const p=d.plan,show=a=>a.length?a.join('\n'):'нет';
+   const message='Сет-лист · '+d.count+' песен\nДобавить: '+show(p.add)+'\nУбрать из списка: '+show(p.remove)+'\nПереставить: '+show(p.move)+'\nБез прямой ссылки Spotify: '+show(p.search)+'\n\nОбновить только Сет-лист? Отметки сохранятся. Spotify и VK не изменятся.';
+   if(confirm(message)){busy=false;return await request('sync',{...args,confirm:d.proof})}
+   return
+  }
+  if(key!==epoch)return;
+  if(!d.ok){denied=action==='list'&&/код|access|auth|token|доступ|ссылка/i.test(d.error);throw Error(d.error||'Запрос не выполнен')}
+  validate(d);
+  if(action==='rotate'&&d.invite)invite=new URL('./#token='+encodeURIComponent(d.invite),location.href).href;
+  let text=JSON.stringify({members:d.members,me:d.me,readOnly:d.readOnly,groupEdit:d.groupEdit,links:d.links,tracks:d.tracks,admin:d.admin});
+  let changed=snapshot!==text||offline||!silent;
+  if(d.readOnly&&!data){view='group';choose=d.groupEdit===true;}snapshot=text;names=d.members;data=d;offline=false;$('notice').hidden=true;$('message').textContent='';
+  storage.save('token',token||null);storage.save('cache',JSON.stringify({members:d.members,me:d.me,readOnly:d.readOnly,groupEdit:d.groupEdit,links:d.links,tracks:d.tracks,when:Date.now()}));
+  if(changed)draw();
+  if(action==='set'){if(opened?.compact)$('modal').close();else if(opened)details(opened.id);toast('Статус сохранён')}
+  if(action==='sync')toast('Сет-лист обновлён. Spotify и VK не менялись.');
+  if(action==='spotify-approve'){if($('spotifyReview'))$('spotifyReview').open=true;toast('Версия Spotify сохранена. Плейлист обновит Soundiiz по расписанию.');}
+ }catch(e){
+  if(key!==epoch)return;
+  const message=e.name==='AbortError'?'Сервер долго не отвечает. Обнови данные.':e instanceof SyntaxError?'Сервис ещё не подключён.':e instanceof TypeError?'Нет связи с сервером.':e.message;
+  if(denied)clean();
+  if(!denied&&!data&&(storage.read('token')||'')===token){
+   try{let cache=JSON.parse(storage.read('cache'));validate(cache);names=cache.members;data=cache}catch{}
+  }
+  if(!data){$('message').textContent=message}
+  else if(action==='list'){
+   offline=true;$('notice').hidden=false;$('notice').textContent=message+' Последняя копия доступна только для чтения.';draw();
+  }else if($('modal').open){
+    $('error').textContent=message+' Закрой карточку и обнови список.';
+  }else toast(message);
+ }finally{
+  clearTimeout(timeout);if(key===epoch){busy=false;if(choose&&!selectedMember)openIdentity();}
+  if($('sync'))$('sync').textContent='Синхронизировать';
+ }
+}
+function memberSongGroups(tracks,index){
+ const groups=[[],[],[]];
+ tracks.forEach((track,i)=>{
+  const state=track.states[index];
+  if(state===2)groups[0].push({i,track,state});
+  else if(state===0||state===1)groups[1].push({i,track,state});
+  else if(state===3)groups[2].push({i,track,state});
+ });
+ return groups;
+}
+function memberProgress(tracks,member,index,expanded,personal){
+ const groups=memberSongGroups(tracks,index), labels=['Выучено','Ещё в работе','Нет партии'];
+ const content=groups.map((rows,i)=>rows.length?'<h4>'+labels[i]+' · '+rows.length+'</h4><ul>'+rows.map(({i,track,state})=>'<li><button type="button" class="memberSong" data-track="'+i+'"><strong>'+esc(track.title)+'</strong><span>'+esc(track.artist)+' · '+statuses[state]+'</span></button></li>').join('')+'</ul>':'').join('');
+ return '<details class="memberProgress" data-member-progress="'+index+'"'+(expanded?' open':'')+'><summary><div>'+gauge(esc(member),score(tracks.map(t=>t.states[index])),personal?'personal':'')+'<small>Выучено '+groups[0].length+' · Осталось '+groups[1].length+'</small></div>'+icon('down')+'</summary><div class="memberSongs">'+(content||'<p class="dim">Песен пока нет.</p>')+'</div></details>';
+}
+function draw(){
+ if(!data)return;
+ if(guest){drawGuest();return}
+ if(watching()&&!selectedMember)selectedMember=storedMember();
+ const tracks=data.tracks, personal=watching()?[]:tracks.map(t=>t.states[me()]),complete=tracks.filter(t=>isReady(t.states)).length;
+ $('login').hidden=true;$('who').hidden=$('nav').hidden=false;
+ $('who').innerHTML=(watching()?(selectedMember?'<span class="avatar">'+esc(selectedMember[0])+'</span> Я: '+esc(selectedMember):icon('profile')+' Выбрать себя'):'<span class="avatar">'+esc(data.me[0])+'</span>'+esc(data.me));
+ const tabs=[['library','music','Репертуар'],['group','group','Прогресс'],...(admin()?[['admin','admin','Управление']]:[]),['profile','profile','Профиль']];
+ if(!tabs.some(t=>t[0]===view))view='library';
+ $('nav').innerHTML=tabs.map(([id,img,label])=>'<button class="'+(view===id?'active':'')+'" data-view="'+id+'">'+icon(img)+label+'</button>').join('');
+ $('library').hidden=view!=='library';$('other').hidden=view==='library';
+ const total=time(tracks.reduce((acc,t)=>acc+Number(t.duration||0),0)),group=score(tracks.flatMap(t=>t.states));
+ $('count').textContent=pron(tracks.length)+' · Готово '+complete+' из '+tracks.length+' · Не готово '+(tracks.length-complete);
+ $('totalTime').textContent='Общий тайминг: '+total+' (без пауз)';
+ $('gauges').innerHTML=gauge('Группа',group)+ (watching()?'':gauge('Мои партии',score(personal),'personal'));
+ if(view==='library'){list();return}
+ let title=watching()?'Общий просмотр':esc(data.me),body='';
+ if(view==='group'){
+  title='Прогресс группы';
+  const expanded=new Set(Array.from($('other').querySelectorAll('details[data-member-progress][open]'),el=>+el.dataset.memberProgress));
+  body='<p class="dim">'+pron(tracks.length)+' · '+total+' · Готово '+complete+' из '+tracks.length+'</p>'+gauge('Группа',group)+'<p class="dim">Нажми на имя, чтобы посмотреть песни.</p>'+names.map((n,i)=>memberProgress(tracks,n,i,expanded.has(i),n===data.me)).join('');
+ }else if(view==='admin'&&admin()){
+  title='Управление';
+  let {links={},log=[],last}=data.admin;
+  body='<p class="dim">Обновление · '+esc(last||'нет данных')+'</p><button id="sync" class="primary" '+(offline||data.admin.syncEnabled===false?'disabled':'')+'>Синхронизировать</button><p class="dim">Яндекс → Сет-лист. Перед записью появится список изменений. Spotify и VK обновляются отдельно.</p><details class="section"><summary>Если источник недоступен</summary><p>Сохрани полный ответ Яндекса в формате JSON и выбери файл для сверки.</p><a target="_blank" rel="noopener noreferrer" href="https://api.music.yandex.net/users/1494294599/playlists/1017">Данные плейлиста</a> <button class="soft" id="fileSync">Выбрать JSON</button></details>'+(data.admin.syncEnabled===false?'<p class="dim">Синхронизация музыки пока выключена.</p>':'')+'<div class="section"><h3>Сервисы</h3><div class="service">'+link(links.yandex,'Яндекс','ya')+link(links.vk,'VK','vk')+link(links.spotify,'Spotify','sp')+link(links.sheet,'Таблица')+'</div><p class="dim">Серым отмечены недоступные ссылки.</p></div><div class="section"><h3>Приглашения</h3>'+names.slice(1).map(n=>'<div class="between member">'+esc(n)+'<button class="soft" data-rotate="'+esc(n)+'" '+(offline?'disabled':'')+'>Новая ссылка</button></div>').join('')+(invite?'<input id="invite" readonly aria-label="Личная ссылка участника" value="'+esc(invite)+'"><button class="soft" id="copy">Скопировать ссылку</button>':'')+'</div><details class="section"><summary>Журнал синхронизации</summary><pre>'+esc(Array.isArray(log)?log.join('\n'):log)+'</pre></details>'+spotifyReview(tracks,data.admin.spotify)+vkReview(tracks,links);
+ }else{
+  body=watching()?'<p class="dim">Общая ссылка группы. Чтобы поставить отметку, открой песню и выбери своё имя.</p><button class="soft" id="exit">Закрыть режим группы</button>':'<p class="dim">'+(admin()?'Администратор':'Участник группы')+'</p>'+gauge('Мои партии',score(personal),'personal')+'<p>Выучено '+personal.filter(x=>x===2).length+' · Осталось '+personal.filter(x=>x<2).length+'</p><div class="section"><h3>Метки готовности</h3>'+statuses.map((x,i)=>'<div class="member s'+i+'"><span class="dot"></span> '+x+'</div>').join('')+'</div><div class="row section"><button class="soft" id="reload">Обновить</button><button class="soft" id="exit">Выйти</button></div>';
+ }
+ $('other').innerHTML='<div class="panel"><h2>'+title+'</h2>'+body+'</div>';
+}
+async function catalog(){
+ if(busy)return;
+ clean();
+ let current=epoch;
+ try{
+  $('message').textContent='Загружаем репертуар…';
+  let res=await fetch(window.CATALOG||'./catalog.json',{cache:'no-cache'}),d=await res.json();
+  if(current!==epoch||busy||token)return;
+  data={tracks:d.tracks};guest=true;drawGuest()
+ }catch{$('message').textContent='Не удалось загрузить список. Повтори попытку.'}
+}
+function drawGuest(){
+ document.body.classList.add('guest');
+ $('login').hidden=true;$('who').hidden=$('library').hidden=false;
+ $('who').innerHTML=icon('group')+' Открыть группу';
+ $('count').textContent=pron(data.tracks.length);
+ $('totalTime').textContent='Общий тайминг: '+time(data.tracks.reduce((acc,t)=>acc+Number(t.duration||0),0))+' (без пауз)';
+ $('gauges').innerHTML='<div class="guestText">Только просмотр<br><small>Без статусов участников</small></div>';
+ list();
+}
+function guestTrack(t,i){
+ return '<article class="track"><button class="info" data-track="'+i+'">'+cover(t,i)+'<span class="copy"><b>'+esc(t.title)+'</b><small>'+esc(t.artist)+'</small></span><span class="duration">'+time(t.duration)+'</span></button>'+services(t)+'<button data-track="'+i+'" class="expand" aria-label="Подробнее">'+icon('down')+'</button></article>'
+}
+function list(){
+ const q=$('query').value.trim().toLowerCase().replaceAll('ё','е');
+ $('tabs').innerHTML=filters.map((x,i)=>watching()&&i!==0&&i!==4?'':'<button data-filter="'+i+'" aria-pressed="'+(i===filter)+'" class="chip '+(i===filter?'active':'')+'">'+x+'</button>').join('');
+ $('songs').innerHTML=data.tracks.map((t,i)=>{
+  if(guest)return (t.title+' '+t.artist).toLowerCase().replaceAll('ё','е').includes(q)?guestTrack(t,i):'';
+  let state=t.states[me()],ready=score(t.states);
+  if(![true,state===2,state===1,state===0,isReady(t.states)][filter]||!(t.title+' '+t.artist).toLowerCase().replaceAll('ё','е').includes(q))return '';
+  if(watching())return '<article class="track"><button class="info" data-track="'+i+'">'+cover(t,i)+'<span class="copy"><b>'+esc(t.title)+'</b><small>'+esc(t.artist)+' · '+time(t.duration)+'</small></span></button>'+flag(t.states)+'<button class="expand" data-track="'+i+'" aria-label="Подробнее">'+icon('down')+'</button></article>';
+  return '<article class="track"><button class="info" data-track="'+i+'">'+cover(t,i)+'<span class="copy"><b>'+esc(t.title)+'</b><small>'+esc(t.artist)+'</small>'+flag(t.states)+'<span class="mobileLine" hidden>'+time(t.duration)+bar(ready)+'<span class="val">'+pct(ready)+'</span></span></span><span class="duration">'+time(t.duration)+'</span></button>'+services(t)+'<span class="meter" aria-label="Готовность группы">'+pct(ready)+bar(ready)+'</span><button aria-label="'+esc(t.title)+' — '+statuses[state]+'" class="control s'+state+'" data-quick="'+i+'"><span class="dot"></span><span>'+statuses[state]+'</span>'+icon('down')+'</button></article>'
+ }).join('')||'<div class="empty dim">Нет подходящих песен</div>';
+}
+function details(id,compact=false){
+ const t=data.tracks.find(x=>String(x.id)===String(id));if(!t)return;
+ if(guest){
+  $('modal').innerHTML='<button data-close class="close" aria-label="Закрыть">'+icon('close')+'</button><div class="row detailTitle">'+cover(t,data.tracks.indexOf(t))+'<div><h2>'+esc(t.title)+'</h2><small>'+esc(t.artist)+' · '+time(t.duration)+'</small></div></div><p class="dim section">'+esc([t.album,t.version].filter(Boolean).join(' · '))+'</p><div class="section">'+services(t)+'</div>';
+  $('modal').showModal();return
+ }
+ if(watching()){
+  let selected=names.indexOf(selectedMember);
+  const allow=data.groupEdit&&!offline;
+  opened={id,compact:false,previous:selected<0?null:t.states[selected]};
+  const editor=data.groupEdit?'<div class="section"><div class="identBar"><h3>Моя партия'+(selected>=0?' · '+esc(selectedMember):'')+'</h3>'+(selected>=0?'<button class="soft" type="button" data-identity>Сменить</button>':'')+'</div>'+(selected<0?'<button class="primary" type="button" data-identity '+(!allow?'disabled':'')+'>Выбрать себя</button>':'<div class="choices">'+statuses.map((x,i)=>'<button class="control s'+i+'" data-set="'+i+'" aria-pressed="'+(t.states[selected]===i)+'" '+(!allow?'disabled':'')+'><span class="dot"></span>'+x+'</button>').join('')+'</div>')+'<div class="error" id="error" role="alert"></div></div>':'';
+  $('modal').innerHTML='<button data-close class="close" aria-label="Закрыть">'+icon('close')+'</button><div class="row detailTitle">'+cover(t,data.tracks.indexOf(t))+'<div><h2>'+esc(t.title)+'</h2><small>'+esc(t.artist)+' · '+time(t.duration)+'</small></div></div><div class="section">'+services(t)+'</div>'+editor+'<div class="section">'+flag(t.states)+gauge('Готовность группы',score(t.states))+names.map((n,i)=>'<div class="between member s'+t.states[i]+'">'+esc(n)+'<span><span class="dot"></span> '+statuses[t.states[i]]+'</span></div>').join('')+'</div>';
+  if(!$('modal').open)$('modal').showModal();return;
+ }
+ const state=t.states[me()];opened={id,compact,previous:state};
+ $('modal').innerHTML='<button data-close class="close" aria-label="Закрыть">'+icon('close')+'</button><div class="row detailTitle">'+cover(t,data.tracks.indexOf(t))+'<div><h2>'+esc(t.title)+'</h2><small>'+esc(t.artist)+' · '+time(t.duration)+'</small></div></div>'+(compact?'':'<div class="section">'+services(t)+'</div>')+'<div class="section"><h3>Моя партия</h3><div class="choices">'+statuses.map((x,i)=>'<button class="control s'+i+'" data-set="'+i+'" aria-pressed="'+(state===i)+'" '+(offline?'disabled':'')+'><span class="dot"></span>'+x+'</button>').join('')+'</div><div class="error" id="error" role="alert">'+(offline?'Изменения доступны после подключения.':'')+'</div></div>'+(compact?'':'<div class="section">'+flag(t.states)+gauge('Готовность группы',score(t.states))+names.map((n,i)=>'<div class="between member s'+t.states[i]+'">'+esc(n)+'<span><span class="dot"></span> '+statuses[t.states[i]]+'</span></div>').join('')+'</div>'+(t.comment?'<div class="section"><h3>Комментарий</h3><p class="comment">'+esc(t.comment)+'</p></div>':''));
+ if(!$('modal').open)$('modal').showModal();
+}
+document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement)e.target.hidden=true},true);
+$('modal').onclose=()=>opened=null;
+$('query').insertAdjacentHTML('beforebegin',icon('search'));
+$('query').oninput=()=>list();
+
+function spotifyReview(tracks,state){
+ if(!Array.isArray(state))return '';
+ const pending=tracks.filter(t=>state.some(r=>r.id===String(t.id)&&r.status==='pending'));
+ const exceptions=tracks.filter(t=>state.some(r=>r.id===String(t.id)&&r.status==='exception'));
+ const name=t=>esc(t.artist+' — '+t.title+(t.version?' ('+t.version+')':''));
+ return '<details class="section" id="spotifyReview"><summary>Spotify · '+(pending.length?'ждёт проверки: '+pending.length:'версии проверены')+'</summary><p class="dim">Soundiiz обновляет Spotify раз в сутки. Пока есть непроверенные версии, существующий плейлист не заменяется.</p>'+
+ (exceptions.length?'<p class="dim">Пропускаем: '+exceptions.map(name).join('; ')+'</p>':'')+
+ pending.map(t=>'<div class="section"><p>'+name(t)+'</p>'+link(t.spotify,'Найти в Spotify','sp')+
+ '<label>Ссылка на точную версию <input type="url" inputmode="url" placeholder="https://open.spotify.com/track/…" data-spotify-input="'+esc(String(t.id))+'" '+(offline?'disabled':'')+'></label> <button class="soft" data-spotify-approve="'+esc(String(t.id))+'" '+(offline?'disabled':'')+'>Подтвердить версию</button></div>').join('')+'</details>';
+}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');
+ if(!b){if(e.target===$('modal')){let r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}return}
+ const d=b.dataset;
+ if('openGroup' in d||(guest&&b.id==='who')){openGroupLink();return}
+ if((b.id==='who'&&watching()&&data.groupEdit)||'identity' in d){openIdentity();return;}
+ if(d.memberIndex!=null&&watching()&&data.groupEdit){
+  const n=names[+d.memberIndex];if(!n||busy)return;
+  selectedMember=n;storage.save('groupMember',n);$('identityDialog').close();
+  const id=opened?.id;draw();if(id!=null)details(id);return;
+ }
+ if(b.id==='guest'){catalog();return}
+ if(d.view){invite='';view=d.view;draw();scrollTo(0,0)}
+ if(d.filter!=null){filter=+d.filter;list();$('tabs').querySelector('[data-filter="'+filter+'"]')?.scrollIntoView({block:'nearest',inline:'nearest'})}
+ if(d.track!=null||d.quick!=null)details(data.tracks[d.track??d.quick].id,d.quick!=null);
+ if('close' in d)$('modal').close();
+ if(d.set!=null&&!offline&&opened){
+  if(+d.set===opened.previous){$('modal').close();return}
+  if(busy){$('error').textContent='Идёт обновление. Повтори через несколько секунд.';return}
+  if(watching()&&(!data.groupEdit||!names.includes(selectedMember)))return;
+  await request('set',{id:opened.id,status:+d.set,previous:opened.previous,...(watching()?{member:selectedMember}:{})});
+ }
+ if(d.rotate&&admin()&&confirm('Выпустить новую личную ссылку для '+d.rotate+'? Если уже была ссылка, она перестанет работать.'))request('rotate',{member:d.rotate});
+ if(b.id==='sync'&&admin())request('sync');
+ if(d.spotifyApprove&&admin()&&!offline){
+  const t=data.tracks.find(row=>String(row.id)===d.spotifyApprove);
+  const input=b.parentElement.querySelector('[data-spotify-input]');
+  const url=input?.value.trim();
+  if(!t||!url){toast('Вставь прямую ссылку на нужный трек Spotify.');return}
+  if(confirm('Это точная версия песни «'+t.title+'» ('+t.artist+')?\nПроверь исполнителя и версию: Soundiiz использует именно эту запись.')){
+   await request('spotify-approve',{id:String(t.id),url,version:data.admin.version});
+  }
+ }
+ if(b.id==='vkConfirm'&&admin()&&!offline){
+  const desired=vkTrackSnapshot(data.tracks);
+  if(!desired||!confirm('Подтвердить, что состав и порядок плейлиста VK совпадают с Сет-листом?'))return;
+  const stored=JSON.stringify({at:Date.now(),tracks:desired});
+  storage.save(vkReviewKey,stored);
+  if(storage.read(vkReviewKey)!==stored){toast('Не удалось сохранить сверку на этом устройстве');return}
+  draw();if($('vkReview'))$('vkReview').open=true;toast('Сверка VK сохранена на этом устройстве');
+ }
+
+ if(b.id==='fileSync'&&admin()){
+  const f=document.createElement('input');f.type='file';f.accept='.json,application/json';
+  f.onchange=async()=>{try{const file=f.files[0];if(!file||file.size>7900000)throw Error();
+   const p=JSON.parse(await file.text()).result;if(!p?.playlistUuid||!Array.isArray(p.tracks))throw Error();
+   const {playlistUuid,available,revision,trackCount,durationMs,pager}=p;
+   const tracks=p.tracks.map(({id,originalIndex,track:t})=>({id,originalIndex,track:{id:t.id,title:t.title,version:t.version,durationMs:t.durationMs,isrc:t.isrc,artists:t.artists.map(a=>({name:a.name})),albums:t.albums.slice(0,1).map(a=>({id:a.id,title:a.title,coverUri:a.coverUri}))}}));
+   await request('sync',{file:{playlistUuid,available,revision,trackCount,durationMs,pager:{total:pager.total},tracks}})
+  }catch{toast('Нужен полный JSON плейлиста Яндекса.')}};f.click()
+ }
+ if(b.id==='copy'){try{await navigator.clipboard.writeText(invite);toast('Ссылка скопирована')}catch{$('invite').select()}}
+ if(b.id==='exit'){
+  if(watching()){
+   try{const r=await fetch(window.API||'./api',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'leave'}),credentials:'same-origin',cache:'no-store'});if(!r.ok)throw Error();}
+   catch{toast('Не удалось закрыть доступ. Проверь интернет.');return;}
+   storage.save('groupMember',null);
+  }
+  clean();
+ }
+ if(b.id==='reload')request();
+});
+function storedMember(){
+ const n=storage.read('groupMember');return names.includes(n)?n:'';
+}
+function openIdentity(){
+ if(!watching()||!data.groupEdit||busy)return;
+ $('groupMember').innerHTML=names.map((n,i)=>'<button type="button" class="identChoice" data-member-index="'+i+'" aria-pressed="'+(n===selectedMember)+'"><span class="identAvatar" aria-hidden="true" style="--ident:'+((i*71+123)%360)+'">'+esc(n[0])+'</span>'+esc(n)+'</button>').join('');
+ if(!$('identityDialog').open)$('identityDialog').showModal();
+}
+$('closeIdent').addEventListener('click',()=>$('identityDialog').close());
+function refresh(){if((token||cookieMode)&&data&&!document.hidden&&!$('modal').open&&!busy&&!invite)request('list',{},true)}
+setInterval(refresh,45000);document.addEventListener('visibilitychange',refresh);window.addEventListener('online',refresh);
+let installPrompt = null;
+const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function updateInstall(){document.body.classList.toggle('standalone',installed());}
+updateInstall();
+matchMedia('(display-mode: standalone)').addEventListener?.('change',updateInstall);
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;});
+window.addEventListener('appinstalled',()=>{installPrompt=null;document.body.classList.add('standalone');});
+$('closeInstall').addEventListener('click',()=>$('installHelp').close());
+$('installApp').addEventListener('click',async ()=>{
+ if(installPrompt){const p=installPrompt;installPrompt=null;try{await p.prompt();await p.userChoice;return}catch{}}
+ $('installHelp').showModal();
+});
+function codeFromGroupLink(value,origin){
+ try{
+  const valueUrl=new URL(value.trim());
+  if(valueUrl.origin!==origin||valueUrl.pathname!==new URL('./',location.href).pathname||valueUrl.username||valueUrl.password||valueUrl.search)return '';
+  const params=new URLSearchParams(valueUrl.hash.slice(1)), codes=params.getAll('token');
+  return codes.length===1&&/^[a-f0-9]{64}$/i.test(codes[0])?codes[0]:'';
+ }catch{return ''}
+}
+function openGroupLink(){
+ $('groupLinkError').hidden=true;$('groupLinkInput').value='';
+ if(!$('groupLinkDialog').open)$('groupLinkDialog').showModal();
+}
+$('closeGroupLink').addEventListener('click',()=>$('groupLinkDialog').close());
+$('groupLinkDialog').addEventListener('close',()=>{$('groupLinkInput').value='';$('groupLinkError').hidden=true;});
+$('groupLinkForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const code=codeFromGroupLink($('groupLinkInput').value,location.origin);
+ if(!code){$('groupLinkError').textContent='Нужна полная ссылка «Сет-лист для группы» из чата.';$('groupLinkError').hidden=false;return}
+ $('groupLinkInput').value='';$('groupLinkDialog').close();
+ clean();token=code;request();
+});
+function boot(){
+ let supplied=new URLSearchParams(location.hash.slice(1)).get('token');
+ if(supplied){history.replaceState(null,'',location.pathname+location.search);if(supplied!==storage.read('token')||guest||busy)clean()}
+ token=supplied||storage.read('token')||'';
+ cookieMode=!token;request();
+}
+boot();addEventListener('hashchange',boot);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
