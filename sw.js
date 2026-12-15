@@ -1,4 +1,4 @@
-const version = "setlist-pages-v1";
+const version = "setlist-pages-v2";
 const shell = ['./','./index.html','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./catalog.json','./vk-review.js'];
 self.addEventListener('install', e => e.waitUntil(caches.open(version).then(c=>c.addAll(shell)).then(()=>self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>(k.startsWith('setlist-pages-')||k.startsWith('setlist-group-')) && k!==version).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

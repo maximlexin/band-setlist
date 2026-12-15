@@ -4,6 +4,34 @@
 <meta name="theme-color" content="#f4efe4"><meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Сет-лист">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg"><link rel="apple-touch-icon" href="./icon-192.png"><title>Сет-лист</title>
+<script>
+(function(){
+ const key='setlist-supabase.theme', modes=['auto','light','dark'];
+ const media=window.matchMedia('(prefers-color-scheme: dark)');
+ let mode='auto';
+ try{const saved=localStorage.getItem(key);if(modes.includes(saved))mode=saved}catch{}
+ function apply(){
+  const scheme=mode==='auto'?(media.matches?'dark':'light'):mode;
+  document.documentElement.dataset.theme=scheme;
+  document.querySelector('meta[name="theme-color"]').content=scheme==='dark'?'#181613':'#f4efe4';
+ }
+ apply();
+ if(media.addEventListener)media.addEventListener('change',apply);
+ else if(media.addListener)media.addListener(apply);
+ document.addEventListener('DOMContentLoaded',function(){
+  const dialog=document.getElementById('themeDialog');
+  const choices=Array.from(dialog.querySelectorAll('[data-theme-choice]'));
+  function sync(){choices.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeChoice===mode)))}
+  document.getElementById('themeButton').addEventListener('click',function(){sync();dialog.showModal()});
+  document.getElementById('closeTheme').addEventListener('click',function(){dialog.close()});
+  choices.forEach(b=>b.addEventListener('click',function(){
+   mode=b.dataset.themeChoice;
+   try{localStorage.setItem(key,mode)}catch{}
+   apply();sync();
+  }));
+ });
+})();
+</script>
 <style>
 *{box-sizing:border-box} :root{color-scheme:dark;--bg:#111315;--card:#1b1e20;--line:#ffffff14;--dim:#a6adb0;--accent:#b9fe6d;--ok:#70e6a1;--bad:#ff8c84;--part:#ffd169}
 body{margin:0;background:var(--bg);color:#f5f7f8;font:15px/1.4 system-ui,Arial,sans-serif;min-height:100dvh;padding-top:env(safe-area-inset-top)}
@@ -81,11 +109,11 @@ header{height:74px;border-top:4px solid var(--ink);border-bottom:1px solid var(-
 nav button{font-weight:650;min-height:44px}
 nav button.active{color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
 .primary,.soft,.chip,.control,.identChoice,.search input,input,#groupLinkForm input,.service a,.service span{border-radius:2px}
-.primary{color:#fff8ee;background:var(--accent);border:1px solid var(--accent)}
+.primary{color:var(--button-text);background:var(--accent-button);border:1px solid var(--accent-button)}
 .soft,.chip,.control,.identChoice,input,#groupLinkForm input{background:transparent;border:1px solid var(--line)}
 .chip.active{color:var(--paper);background:var(--ink);border-color:var(--ink)}
 .who,.avatar{font-weight:650}.avatar{border-radius:2px;background:var(--proof);color:var(--accent)}
-.hero,.guest .hero{border-radius:0;background:#eee6d6;border-block:1px solid var(--line);border-left:4px solid var(--accent);grid-template-columns:104px minmax(0,1fr) minmax(214px,30%);padding:24px;gap:26px}
+.hero,.guest .hero{border-radius:0;background:var(--surface-alt);border-block:1px solid var(--line);border-left:4px solid var(--accent);grid-template-columns:104px minmax(0,1fr) minmax(214px,30%);padding:24px;gap:26px}
 .hero h1,#login h1{font-family:Georgia,serif;font-size:clamp(38px,6.2vw,72px);line-height:.98;font-weight:700;letter-spacing:-.065em}
 .hero p{color:var(--dim);margin-top:11px}.hero .kicker,.kicker{font-family:var(--mono);letter-spacing:.14em;color:var(--accent)}
 .hero .vinyl,.sleeve .vinyl{border-radius:50%;box-shadow:none;background:none;border:1px solid var(--ink);position:relative;display:grid;place-items:center}
@@ -95,24 +123,24 @@ nav button.active{color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
 .jacket{background:#a33020;box-shadow:none;border-radius:0;border:1px solid var(--ink)}
 .jacket::before,.jacket::after{display:none}.jacket img{border-radius:0;filter:grayscale(1);width:70px}
 .stat,.duration,.meter,.totalTime,.mobileLine{font-variant-numeric:tabular-nums}
-.rail,.rail i{border-radius:0}.rail{background:#d9cebb;height:4px}.rail i{background:var(--ok)}.personal i{background:var(--accent)}
+.rail,.rail i{border-radius:0}.rail{background:var(--rail-bg);height:4px}.rail i{background:var(--ok)}.personal i{background:var(--accent)}
 .tools{margin:21px 0 12px}.search input{padding-left:42px}
 #songs{gap:0;border-top:1px solid var(--ink)}
 .track{position:relative;background:transparent;border-radius:0;border-bottom:1px solid var(--line);padding-left:39px}
 .track[data-print-number]::before{content:attr(data-print-number);font:600 11px var(--mono);color:var(--dim);position:absolute;left:8px;top:50%;transform:translateY(-50%)}
-.cover{border-radius:2px;background:#d9cebb}.cover svg{color:#544636}
+.cover{border-radius:2px;background:var(--rail-bg)}.cover svg{color:var(--cover-ink)}
 .copy b{font-weight:720}.copy small{color:var(--dim)}
 .service a,.service span{min-height:40px}.service span{color:var(--dim)}.ya,.vk,.sp,.tab{color:var(--ink)}
-.control{color:var(--state);min-height:44px}.s3{--state:#625b50}
+.control{color:var(--state);min-height:44px}.s3{--state:var(--muted-status)}
 .panel{border-radius:0;border-block:1px solid var(--line);background:var(--card)}
-dialog{background:var(--card);border:1px solid var(--ink);border-radius:3px;box-shadow:6px 6px 0 #25231f44}dialog::backdrop{background:#25231f92;backdrop-filter:none}
-.close{background:#e8dfd0;border-radius:2px}.section h3{color:var(--ink)}.choices [aria-pressed=true]{background:#e9dfcf}
-.notice{background:#ede2cb;color:var(--part);border-radius:0;border-left:3px solid var(--part)}#toast{color:#fff8ee;border-radius:2px}#groupLinkError{color:var(--bad)}
+dialog{background:var(--card);border:1px solid var(--ink);border-radius:3px;box-shadow:6px 6px 0 #25231f44}dialog::backdrop{background:var(--backdrop);backdrop-filter:none}
+.close{background:var(--close);border-radius:2px}.section h3{color:var(--ink)}.choices [aria-pressed=true]{background:var(--press)}
+.notice{background:var(--notice-bg);color:var(--part);border-radius:0;border-left:3px solid var(--part)}#toast{color:var(--button-text);background:var(--accent-button);border-radius:2px}#groupLinkError{color:var(--bad)}
 details.memberProgress{border:0;border-radius:0;border-bottom:1px solid var(--line);background:transparent;margin-top:0;padding:0 4px}
 .memberProgress[open] summary{color:var(--accent)}.memberSongs h4{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-.identChoice[aria-pressed=true]{background:var(--proof);border-color:var(--accent)}.identAvatar{border-radius:2px;background:var(--ink)}
+.identChoice[aria-pressed=true]{background:var(--proof);border-color:var(--accent)}.identAvatar{border-radius:2px;background:var(--ink);color:var(--ident-ink)}
 .guest .guestText small,.mobileLine .val{color:var(--dim)}
-@media(hover:hover){.track:hover,.chip:not(.active):hover,.soft:hover,.control:hover,.service a:hover,.identChoice:hover{background:#eae0cf}nav button:hover{color:var(--accent)}}
+@media(hover:hover){.track:hover,.chip:not(.active):hover,.soft:hover,.control:hover,.service a:hover,.identChoice:hover{background:var(--hover)}nav button:hover{color:var(--accent)}}
 @media(max-width:980px){.hero,.guest .hero{grid-template-columns:82px minmax(0,1fr) minmax(145px,28%);gap:17px}}
 @media(max-width:690px){
  .wrap{width:calc(100% - 32px)}header{height:62px;margin-bottom:14px}.brand{font-size:20px}.brand img{width:23px;height:23px}
@@ -123,9 +151,24 @@ details.memberProgress{border:0;border-radius:0;border-bottom:1px solid var(--li
  dialog{border-radius:2px 2px 0 0}.tabs{gap:6px}.chip{padding-inline:10px}
 }
 @media(max-width:360px){.brand img{display:none}.hero,.guest .hero{grid-template-columns:minmax(0,1fr) 44px}.hero .vinyl::after{border-width:5px}}
+/* Night rehearsal: charcoal ink, warm paper lettering, copper proof marks. */
+:root{--surface-alt:#eee6d6;--rail-bg:#d9cebb;--hover:#eae0cf;--press:#e9dfcf;--close:#e8dfd0;--notice-bg:#ede2cb;--cover-ink:#544636;--accent-button:#a33020;--button-text:#fff8ee;--muted-status:#625b50;--backdrop:#25231f92;--ident-ink:#f4efe4}
+:root[data-theme=dark]{color-scheme:dark;--bg:#181613;--card:#211e19;--text:#e3dac7;--dim:#b7aa93;--line:#50483c;--accent:#ed9b82;--ok:#a5c5a5;--bad:#ed9b82;--part:#dec083;--ink:#e3dac7;--paper:#181613;--proof:#38251f;--surface-alt:#26211a;--rail-bg:#4b4132;--hover:#2e2820;--press:#302820;--close:#342c22;--notice-bg:#34291a;--cover-ink:#e3dac7;--accent-button:#e89a81;--button-text:#261812;--muted-status:#b7aa93;--backdrop:#000a;--ident-ink:#181613}
+:root[data-theme=dark] .brand img{opacity:.82}
+:root[data-theme=dark] .hero,:root[data-theme=dark] .jacket{border-left-color:var(--accent)}
+:root[data-theme=dark] .choices .control{background:transparent}
+:root[data-theme=dark] .choices .control[aria-pressed=true]{background:var(--press);border-color:var(--state)}
+#themeButton{width:44px;min-height:44px;flex:none;padding:0}
+#themeButton svg{width:18px;height:18px}
+#themeDialog{max-width:380px}
+.themeModes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:18px}
+.themeModes button{padding:9px 5px}
+.themeModes [aria-pressed=true]{border-color:var(--accent);background:var(--proof);color:var(--accent)}
+@media(max-width:410px){.brand img{display:none}.brandActions{gap:4px}#themeButton{width:42px}.who{gap:4px}}
+@media(max-width:360px){header{gap:4px}#installApp{padding-inline:5px}}
 </style></head>
 <body><main class="wrap">
-<header><div class="brand"><img src="./icon.svg" alt="">Сет-лист</div><nav id="nav" hidden></nav><div class="brandActions"><button id="installApp" class="soft" type="button" aria-haspopup="dialog">Установить</button><button id="who" class="who" hidden data-view="profile"></button></div></header>
+<header><div class="brand"><img src="./icon.svg" alt="">Сет-лист</div><nav id="nav" hidden></nav><div class="brandActions"><button id="themeButton" class="soft" type="button" aria-label="Цветовая тема" title="Цветовая тема" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor" stroke="none"></path></svg></button><button id="installApp" class="soft" type="button" aria-haspopup="dialog">Установить</button><button id="who" class="who" hidden data-view="profile"></button></div></header>
 <section id="login"><div class="sleeve" aria-hidden="true"><div class="vinyl"></div><div class="jacket"><img src="./icon.svg" alt=""></div></div>
 <h1>Сет-лист</h1><p class="dim">Отмечай готовность песен вместе с группой. Аккаунт и пароль не нужны.</p>
 <div class="guestActions"><button type="button" class="primary" data-open-group>Открыть группу</button><button type="button" id="guest" class="soft">Только репертуар</button></div>
@@ -135,6 +178,7 @@ details.memberProgress{border:0;border-radius:0;border-bottom:1px solid var(--li
 <div class="tools"><label class="search"><input id="query" type="search" aria-label="Поиск" placeholder="Песня или исполнитель"></label><div class="tabs" id="tabs"></div></div>
 <div id="songs"></div></section><section id="other" hidden></section>
 <dialog id="groupLinkDialog" aria-labelledby="groupLinkTitle"><button class="close" id="closeGroupLink" type="button" aria-label="Закрыть">×</button><h2 id="groupLinkTitle">Открыть группу</h2><p class="dim identHint">Если значок открыл только репертуар, вставь сюда ссылку из чата группы. Это нужно один раз на этом устройстве.</p><form id="groupLinkForm" novalidate><label for="groupLinkInput">Ссылка из чата группы</label><input id="groupLinkInput" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Вставь ссылку целиком"><p id="groupLinkError" role="alert" hidden></p><button class="primary" type="submit">Показать прогресс</button></form></dialog><dialog id="installHelp" aria-labelledby="installTitle"><button class="close" id="closeInstall" type="button" aria-label="Закрыть">×</button><h2 id="installTitle">Установить «Сет-лист»</h2><p><strong>iPhone:</strong> открой сайт в Safari. Нажми «Поделиться» → «На экран Домой» → «Добавить».</p><p><strong>Android:</strong> открой ссылку в самом Chrome. Нажми ⋮ → «Установить и создать ярлык» → «Установить» (или сразу «Установить приложение»). «Создать ярлык» откроет сайт в браузере.</p><p class="dim">Открой установленное приложение. Если видишь только репертуар, нажми «Открыть группу» и вставь ссылку из чата. На Android ссылки на конкретные песни и табы откроются в установленных приложениях, если те поддерживают эту ссылку; иначе откроется сайт. Аккаунт не нужен.</p></dialog><dialog id="identityDialog" aria-labelledby="identTitle"><button class="close" id="closeIdent" type="button" aria-label="Закрыть">×</button><h2 id="identTitle">Кто ты?</h2><p class="dim identHint">Выбери себя один раз. Имя можно сменить в шапке.</p><div id="groupMember" class="identGrid"></div></dialog><div id="toast" role="status" hidden></div><dialog id="modal" aria-label="Карточка песни"></dialog>
+<dialog id="themeDialog" aria-labelledby="themeTitle"><button class="close" id="closeTheme" type="button" aria-label="Закрыть">×</button><h2 id="themeTitle">Цветовая тема</h2><p class="dim identHint">Авто повторяет тему устройства.</p><div class="themeModes" role="group" aria-label="Режим темы"><button class="soft" type="button" data-theme-choice="auto" aria-pressed="true">Авто</button><button class="soft" type="button" data-theme-choice="light" aria-pressed="false">Светлая</button><button class="soft" type="button" data-theme-choice="dark" aria-pressed="false">Тёмная</button></div></dialog>
 </main><script src="./vk-review.js"></script><script>window.API="https://svofwafxrhkfcoqkbyca.supabase.co/functions/v1/setlist/api";window.CATALOG="https://svofwafxrhkfcoqkbyca.supabase.co/functions/v1/setlist/catalog";</script><script>
 'use strict';
 const $=id=>document.getElementById(id);
